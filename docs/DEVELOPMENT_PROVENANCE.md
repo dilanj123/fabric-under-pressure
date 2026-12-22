@@ -20,18 +20,18 @@ model reviews, not human peer review. Owner-specific contribution claims remain
 for the owner to confirm.
 
 The path-level register at
-[`portfolio_audit/generated/ai_provenance_register.csv`](../portfolio_audit/generated/ai_provenance_register.csv)
+`portfolio_audit/generated/ai_provenance_register.csv` (removed in the December 2026 repo trim; in git history)
 records file-specific origin evidence. Authored files remain `UNKNOWN` unless
 direct evidence supports another category; directory membership and review do
 not establish authorship. The separate
-[`project_ai_workflow_context.json`](../portfolio_audit/generated/project_ai_workflow_context.json)
+`project_ai_workflow_context.json` (likewise in git history)
 records confirmed project-wide assistance without attributing it to every
 file. Source and semantic review records show what was inspected, not who
 authored the inspected material. The baseline and classification method are in
-[`portfolio_audit/ai_authorship_review.md`](../portfolio_audit/ai_authorship_review.md).
+`portfolio_audit/ai_authorship_review.md` (likewise in git history).
 
 The project’s original operating instructions and completed task prompts remain
-available in the repository history and [`docs/history/`](history/). The
+available in the repository history. The
 third-party notices state that no third-party Fabric implementation source is
 vendored; dependencies remain listed separately in the manifest and notices.
 

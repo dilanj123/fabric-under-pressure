@@ -6,7 +6,7 @@
 
 - `bench/workloads.yaml` was unchanged; SHA-256 `31c599caa7344c938b588a0f22404cfcfe5fe53b3ef5fae40a568130cfadfca4`.
 - Seeds: `0xFABC0001`–`0xFABC0005`; generator: `arch-bench-xorshift32-v1-round-robin-manager-draws`.
-- Command: see [`run_command.txt`](../../raw/arch_a_full_final/run_command.txt). The PPA command and route policy are in [`PPA run_command.txt`](../../raw/arch_a_ppa_complete/run_command.txt).
+- Command: see `results/raw/arch_a_full_final/run_command.txt` on the measurement host. The PPA command and route policy are in `results/raw/arch_a_ppa_complete/run_command.txt` on the measurement host.
 - Each active manager reached 500 warm-up and 5,000 measured completions. Sampling stopped only after all active managers reached quota; all traffic in that common window contributes to throughput. W00 is idle and has no latency quota.
 - NumPy 2.3.5 `method="nearest"`. Percentiles are measured in ACLK cycles. `t_wlast` is manager-facing accepted WLAST; target WLAST is tracked separately for ownership release.
 - The 50,000 transaction intents per manager were generated before simulation. `run_summary.json` retains workload/configuration, intent, trace, driver and generator hashes for all 70 runs.

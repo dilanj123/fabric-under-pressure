@@ -126,6 +126,18 @@ The recorded implementation toolchain is Yosys 0.69+75, nextpnr-ecp5 0.11.1-30-g
 | [`docs/`](docs/) | Requirements, decisions, methods, limitations and evidence index |
 | [`results/processed/`](results/processed/) | Reviewed summaries and data-derived figures |
 
+Quick checks that do not need the qualified host (Python model/random
+unit tests, and the UVM regression in [`tb/uvm/`](tb/uvm/README.md)):
+
+```bash
+PYTHONPATH=tb/model:tb/cocotb:. python3 -m unittest discover -s tb/model
+PYTHONPATH=tb/model:tb/cocotb:. python3 -m unittest discover -s tb/random -t .
+tb/uvm/run_uvm.sh
+```
+
+The cocotb gate/benchmark scripts below are qualified-host only: they
+reject any OSS CAD Suite other than the pinned release.
+
 The shell runners source [`scripts/oss_cad_env.sh`](scripts/oss_cad_env.sh). They require OSS CAD Suite release `20260920`, defaulting to `~/eda/fabric-under-pressure/oss-cad-suite`, and fail instead of silently selecting another installed Verilator/Yosys/SBY/nextpnr. To use the same release from another location, set the root explicitly:
 
 ```bash
