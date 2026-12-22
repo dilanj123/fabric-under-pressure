@@ -18,6 +18,7 @@ manager IDs widened to 6-bit internal IDs, aligned INCR bursts of
 | `fabric_uvm_top.sv` | DUT + responders + reset + `run_test()` |
 | `run_uvm.sh` | Build once, run the regression (below) |
 | `COVERAGE_EXCLUSIONS.md` | Coverage model, bins, and what is deliberately not covered |
+| `COVERAGE.md` | Measured coverage closure and rationale |
 
 ## Design points
 
