@@ -8,6 +8,8 @@ An RTL/SoC case study of a small multi-manager AXI interconnect: how should late
 
 The Fabric connects three independent managers to four logical targets. S0/S1 model SRAM regions, S2 a peripheral region, and S3 returns decode errors for unmapped requests.
 
+Blue = datapath, orange = control, green = memory/state, purple = output, grey = external.
+
 ```mermaid
 flowchart LR
   M0["M0 control"] --> F["AXI Fabric\nA: per-target RR\nB: QoS + aging"]
@@ -17,6 +19,15 @@ flowchart LR
   F --> S1["S1 SRAM B"]
   F --> S2["S2 peripheral"]
   F --> S3["S3 DECERR"]
+    classDef data fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ctrl fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef mem fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef out fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+    class M0,M1,M2 ext
+    class F ctrl
+    class S0,S1,S2 mem
+    class S3 out
 ```
 
 The project implements a **documented AXI4 subset**, not full AXI4 compliance: 64-bit data, 32-bit addresses, 4-bit manager IDs, aligned 8-byte INCR bursts of 1–16 beats, and no 4-KiB crossing. FIXED bursts and broader AXI features are excluded; see [requirements](docs/REQUIREMENTS.md).
